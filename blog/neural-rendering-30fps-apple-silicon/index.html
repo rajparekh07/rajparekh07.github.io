@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f2eb" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Raj Parekh" />
+    <meta
+      name="description"
+      content="How I took a neural rendering overlay on an M5 Pro from 2.8 FPS and visible smear to 30 FPS presentation: decoupling display from inference, Metal 4 matrix-unit kernels, and measuring smear instead of guessing."
+    />
+    <meta property="og:title" content="Making a neural renderer keep up with a 30 FPS game on a MacBook" />
+    <meta
+      property="og:description"
+      content="Decoupling display from inference, Metal 4 matrix-unit kernels, and measuring smear instead of guessing."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://raj.parekhs.co/blog/neural-rendering-30fps-apple-silicon/" />
+    <meta property="og:site_name" content="Raj Parekh" />
+    <meta property="og:image" content="https://raj.parekhs.co/og-image.png" />
+    <meta property="article:published_time" content="2026-12-06" />
+    <meta property="article:author" content="Raj Parekh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Making a neural renderer keep up with a 30 FPS game on a MacBook" />
+    <meta name="twitter:image" content="https://raj.parekhs.co/og-image.png" />
+    <link rel="canonical" href="https://raj.parekhs.co/blog/neural-rendering-30fps-apple-silicon/" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css?v=20260905-personal" />
+    <link rel="stylesheet" href="../blog.css" />
+    <title>Making a neural renderer keep up with a 30 FPS game on a MacBook | Raj Parekh</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Making a neural renderer keep up with a 30 FPS game on a MacBook",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": { "@type": "Person", "name": "Raj Parekh", "url": "https://raj.parekhs.co/" },
+        "mainEntityOfPage": "https://raj.parekhs.co/blog/neural-rendering-30fps-apple-silicon/",
+        "image": "https://raj.parekhs.co/og-image.png",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Raj Parekh, home"><span class="monogram" aria-hidden="true">rp<span>.</span></span><span>Raj Parekh<small>Software engineer</small></span></a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../#experience">Experience</a>
+        <a href="../../#expertise">Expertise</a>
+        <a href="../../#education">Education</a>
+        <a href="../../#research">Research</a>
+        <a href="../" aria-current="page">Writing</a>
+      </nav>
+      <a class="nav-resume" href="mailto:raj@parekh.co">Contact <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <p class="section-index">Writing / Performance</p>
+          <h1>Making a neural renderer keep up with a 30&nbsp;FPS game on a MacBook</h1>
+          <p class="lede">
+            A neural image enhancer that ran at 2.8 FPS with a third of a second of lag, a console
+            game locked at 30 FPS, and two days of measuring. The biggest win wasn't a faster
+            network. It was no longer waiting for one.
+          </p>
+          <div class="post-meta">
+            <time datetime="2026-12-06">6 December 2026</time>
+            <span>11 min read</span>
+            <a href="https://github.com/rajparekh07/dlss5-macos-overlay" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+          </div>
+        </header>
+
+        <div class="post-body">
+          <p>
+            <a href="https://github.com/gtrg55/dlss5-macos-overlay" target="_blank" rel="noreferrer">DLSS 5 — Apple Silicon</a>
+            is an experimental open-source macOS app. It captures a window, runs every frame through a
+            neural rendering model called <code>NR</code> using MLX and Metal, and draws the result as a
+            click-through overlay on top of the original. Despite the name, it is an independent
+            project, not an NVIDIA product.
+          </p>
+          <p>
+            My use case was a console game streamed to my MacBook over PS Remote Play. The game is
+            locked at 30 FPS, and I wanted the enhanced picture to feel like playing, not like a
+            slideshow. Out of the box, at the processing size where the enhancement actually looks good,
+            the app showed <strong>2.8 FPS with 349&nbsp;ms of latency</strong>. My
+            <a href="https://github.com/rajparekh07/dlss5-macos-overlay" target="_blank" rel="noreferrer">fork</a>
+            now presents every captured frame. In the test harness, a frame goes from capture to screen in
+            <strong>8–10&nbsp;ms</strong>, and the network itself runs a little over twice as fast.
+            This is how we got there, including the things that didn't work.
+          </p>
+
+          <div class="stat-row" role="group" aria-label="Headline results, measured in the replay harness at 1920 px">
+            <div><strong>6 → 30</strong><span>FPS shown at 1920&nbsp;px, waiting on the network vs Smooth Motion</span></div>
+            <div><strong>176 → 12&nbsp;ms</strong><span>capture-to-display; 8–10&nbsp;ms after duplicate skipping</span></div>
+            <div><strong>−39%, −33%</strong><span>network time per pass at 1920&nbsp;px in round 2, then round 3</span></div>
+          </div>
+
+          <p>
+            All numbers are from an M5 Pro MacBook Pro (48&nbsp;GB) on macOS 27. Unless I say otherwise, they
+            come from replaying a recorded 1080p gameplay clip through the real pipeline without screen
+            capture, so runs are repeatable and comparable.
+          </p>
+
+          <h2>The pipeline</h2>
+          <p>Each captured frame goes through roughly these stages:</p>
+          <ol class="pipeline">
+            <li><b>ScreenCaptureKit</b><span>The source window, at Retina size: a 1080p stream window is captured at 2880×1620.</span></li>
+            <li><b>Metal downscale</b><span>To the processing size: 1280, 1600 or 1920 px wide.</span></li>
+            <li><b>VideoToolbox optical flow</b><span>Motion between frames, used for temporal history.</span></li>
+            <li><b>The NR network (MLX + custom Metal kernels)</b><span>A windowed-attention image network running in FP16.</span></li>
+            <li><b>Composite</b><span><code>original + upscale(NR(small) − small)</code>: only the residual is upscaled, so the original's sharpness survives.</span></li>
+            <li><b>Overlay</b><span>Drawn on top of the source window.</span></li>
+          </ol>
+          <p>
+            At 1920&nbsp;px the network took 260–306&nbsp;ms per frame and optical flow 13–16&nbsp;ms. Everything
+            waited on the network. The target for a 30 FPS game is 33&nbsp;ms. That is about an
+            8× gap, and no amount of kernel tuning closes 8×.
+          </p>
+
+          <h2>First, the free wins</h2>
+          <p>
+            Before touching the model I went looking for work the app shouldn't be doing. I used Codex for
+            this first pass, and two finds paid off immediately:
+          </p>
+          <ul>
+            <li>
+              <strong>The optical-flow session was rebuilt after every pause.</strong> Any capture gap over half a
+              second threw away the VideoToolbox session and paid for a new one. At 512&nbsp;px with motion awareness
+              on, that gave anywhere from 1 to 14 FPS. Reusing the session made it a steady
+              <strong>30.6&nbsp;FPS</strong>.
+            </li>
+            <li>
+              <strong>Padding cost a pass.</strong> The model needs 1088 rows, not 1080. Padding and packing the input in one
+              GPU pass took the 1080p step from <strong>306 to 282&nbsp;ms</strong> with byte-identical output.
+              It was faster in 28 of 32 paired frames.
+            </li>
+          </ul>
+          <p>
+            A third idea, removing a redundant shader calculation, looked like a win in a single run and
+            disappeared under alternating A/B runs. That became the rule for everything after: <strong>no
+            change ships on one benchmark run</strong>. Every claim is paired old-vs-new, interleaved, on the same
+            frames.
+          </p>
+
+          <h2>A dead end: the Neural Engine</h2>
+          <p>
+            Apple Silicon has a Neural Engine, so the obvious question was whether NR could run there. We converted the
+            model to Core ML at 1920×1088:
+          </p>
+          <ul>
+            <li>With all compute units it ran at <strong>985&nbsp;ms per frame</strong>, about 4× slower than the GPU.</li>
+            <li>
+              The CPU-and-Neural-Engine variant never finished compiling. It timed out after 900 seconds and left the
+              system's ANE compiler pinned at 99% CPU until I killed it by hand.
+            </li>
+          </ul>
+          <p>Windowed attention at this resolution is simply not what the Neural Engine is for. Back to the GPU.</p>
+
+          <h2>The real fix: stop waiting for the network</h2>
+          <p>
+            If the network can't run at 30 FPS, the display shouldn't be tied to it. The idea behind what became
+            <strong>Smooth Motion</strong> is that the network's contribution is a <em>residual</em>: the difference
+            between the enhanced image and the input. Scene content moves between frames, and the residual moves with
+            it.
+          </p>
+          <p>
+            So we present every captured frame immediately. Then we take the most recent neural residual, move it along
+            the optical flow from where it was computed to where things are now, and add it on top. The network runs
+            whenever it can and hands over a fresh residual each time it finishes. Display is no longer tied to
+            inference.
+          </p>
+          <p>Measured at 1920&nbsp;px with 30 FPS capture:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mode</th><th class="num">FPS shown</th><th class="num">Capture → display</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Direct (wait for the network)</td><td class="num">6.1</td><td class="num">176–182 ms</td></tr>
+                <tr><td>Smooth Motion</td><td class="num">30.1</td><td class="num">12 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The network hadn't changed: it still took 167&nbsp;ms and refreshed about 5.8 times a second. That means
+            the residual on screen was, at the median, 267&nbsp;ms old. Making the network faster now had a different
+            payoff. It no longer bought frame rate. It bought <em>fresher residuals</em>, and as it turned out,
+            less smear.
+          </p>
+
+          <h3>Then came the tearing</h3>
+          <p>
+            The first playable build had what I called "motion tearing": ghost copies of the enhancement trailing behind
+            moving objects. Optical flow is wrong at motion edges, where one object slides over another, so the residual
+            got dragged with the wrong layer.
+          </p>
+          <p>Reprojection now does more work per pixel:</p>
+          <ul>
+            <li>It tries 9 candidate motion vectors from its neighbours.</li>
+            <li>It scores each with a small luma patch and blends them with a softmin.</li>
+            <li>
+              It applies a match gate. Where no vector matches well, it keeps only the soft, low-frequency
+              <em>tone</em> of the residual, so wrong detail is never dragged along.
+            </li>
+          </ul>
+          <p>
+            The first version picked the single best vector, and it produced 8&nbsp;px blocking, because neighbours were
+            sampled at the nearest pixel. Switching to a softmin blend reduced the blocking. Bilinear-sampled neighbours
+            removed it.
+          </p>
+
+          <h2>Round 2: the matrix units were idle</h2>
+          <p>
+            The M5 GPU has matrix units, hardware for small dense matrix multiplies. MLX's own matrix multiplies
+            (GEMMs) already used them. NR's custom window kernels (the attention core, the multi-head feed-forward and
+            the 32-channel blocks) were hand-written Metal and didn't.
+          </p>
+          <p>
+            Rewriting them on Metal 4 <code>matmul2d</code> tensor operations had one non-obvious catch. Large GEMMs
+            reach 28–30 TFLOPS, but the 32→128 channel projections in this network are tiny. As separate operations they
+            are memory-bound, at around <strong>4.4 TFLOPS</strong>. The win came from fusing, so hidden activations
+            stay in registers instead of round-tripping through memory. That reached
+            <strong>15.5 TFLOPS</strong>, and the 32-channel block went from 12.9 to 8.5&nbsp;ms.
+          </p>
+          <p>
+            The second win was specific to the use case. A 30 FPS game captured at 60 FPS means every second capture is
+            a repeat of the previous frame. Repeats now skip motion estimation entirely. The motion search runs once at
+            960×540 instead of per output pixel, and the network reuses Smooth Motion's flow instead of computing its
+            own. Capture-to-display dropped from 13–18&nbsp;ms to <strong>8–10&nbsp;ms</strong>.
+          </p>
+
+          <figure class="figure" aria-labelledby="chart-net-title">
+            <p class="chart-title" id="chart-net-title">Network time per pass, upstream vs fork</p>
+            <p class="chart-sub">Milliseconds, lower is better. M5 Pro, replayed 1080p gameplay clip.</p>
+            <ul class="legend" aria-label="Legend">
+              <li><span class="swatch swatch-upstream" aria-hidden="true"></span>Upstream</li>
+              <li><span class="swatch swatch-fork" aria-hidden="true"></span>Fork after round 2</li>
+            </ul>
+            <div class="bar-chart" role="img" aria-label="At 1920 px: upstream 166 ms, fork 102 ms. At 1280 px: upstream 85 ms, fork 51 ms.">
+              <div class="bar-group">
+                <span class="bar-group-label">1920 px</span>
+                <div class="bar-track">
+                  <span class="bar bar-upstream" style="width: 85.0%" tabindex="0" data-tip="Upstream · 1920 px · 166 ms"></span>
+                  <span class="bar-value">166 ms</span>
+                </div>
+                <div class="bar-track">
+                  <span class="bar bar-fork" style="width: 52.2%" tabindex="0" data-tip="Fork · 1920 px · 102 ms (−39%)"></span>
+                  <span class="bar-value">102 ms</span>
+                </div>
+              </div>
+              <div class="bar-group">
+                <span class="bar-group-label">1280 px</span>
+                <div class="bar-track">
+                  <span class="bar bar-upstream" style="width: 43.5%" tabindex="0" data-tip="Upstream · 1280 px · 85 ms"></span>
+                  <span class="bar-value">85 ms</span>
+                </div>
+                <div class="bar-track">
+                  <span class="bar bar-fork" style="width: 26.1%" tabindex="0" data-tip="Fork · 1280 px · 51 ms (−40%)"></span>
+                  <span class="bar-value">51 ms</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              Network time per pass with the network run directly on each frame. The table below is the same clip under
+              Smooth Motion with repeated captures, a different mode, so the upstream numbers differ slightly.
+            </figcaption>
+          </figure>
+
+          <p>
+            Faster network passes mean fresher residuals. On the replayed clip at 60 FPS with repeats, the fork compares
+            with upstream like this:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Processing size</th>
+                  <th class="num">Network ms</th>
+                  <th class="num">Refreshes / s</th>
+                  <th class="num">Residual age (median)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1280 px</td><td class="num">93 → 51</td><td class="num">10 → 18.9</td><td class="num">150 → 83 ms</td></tr>
+                <tr><td>1600 px</td><td class="num">139 → 79</td><td class="num">7 → 12.1</td><td class="num">217 → 133 ms</td></tr>
+                <tr><td>1920 px</td><td class="num">180 → 102</td><td class="num">5.5 → 9.7</td><td class="num">283 → 167 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            One honest caveat: the matrix kernels are not bit-identical to the reference. They differ by a mean absolute
+            error of 0.0008 (worst pixel 0.055), because the reference accumulates in half-precision steps and the matrix
+            units round once. Realtime uses them by default. Video export always uses the reference kernels.
+          </p>
+
+          <h2>Measure the smear, don’t argue about it</h2>
+          <p>
+            By this point "is it better?" was getting subjective, so we built a harness that replays a recorded clip and
+            compares every displayed frame with a reference that runs the network on <em>every</em> frame. Three findings
+            changed the plan:
+          </p>
+          <ol>
+            <li>
+              <strong>Smear tracks residual age, not processing size.</strong> Error grew steadily with how many frames old
+              the residual was: 0.0034, 0.0054, 0.0068, 0.0077 and 0.0088 for residuals held 1, 2, 3, 4 and 6 frames.
+              A faster network at a given size beats a smaller size.
+            </li>
+            <li>
+              <strong>The enhancement is almost all low-frequency tone.</strong> Of the total difference the network makes,
+              0.0120 out of 0.0124 sits in the low-pass band. It is mostly a grade, not fine detail.
+            </li>
+            <li>
+              <strong>The visible artifact is a tone <em>step</em>.</strong> Each time a fresh residual lands, the picture
+              jumps: error was 0.0052 on landing frames vs 0.0011 on the frames between. Your eye reads that periodic jump
+              as smear.
+            </li>
+          </ol>
+          <p>
+            We also measured and dropped a list of plausible ideas:
+          </p>
+          <ul>
+            <li>VideoToolbox's higher-quality flow mode</li>
+            <li>RAFT optical flow</li>
+            <li>more gate tuning</li>
+            <li>freezing noise</li>
+            <li>Apple's low-latency super-resolution, which tops out at 1280&nbsp;px input</li>
+          </ul>
+          <p>
+            The profile also showed that processing still ran on the main thread. A published frame property redrew the
+            interface every frame, and the overlay window re-ordered itself to the front every frame too.
+          </p>
+
+          <h2>Round 3: eight fixes, three parallel branches</h2>
+          <p>
+            That analysis became eight concrete changes, split across three independent git worktrees so they could be
+            built and benchmarked in parallel:
+          </p>
+          <ul>
+            <li><strong>Kernels:</strong> more matrix-unit work.</li>
+            <li><strong>Pipeline:</strong> off the main thread, telemetry, Tone Glide, capture options.</li>
+            <li><strong>Student model:</strong> an experiment, described below.</li>
+          </ul>
+          <p>A separate validation pass then merged the three and re-measured everything on its own.</p>
+
+          <h3>Kernels: another third off, bit-identical</h3>
+          <p>
+            This time the output had to be bit-identical to round 2's matrix path. At 1920&nbsp;px, the main savings were:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Change</th><th class="num">Saved per pass</th></tr></thead>
+              <tbody>
+                <tr><td>32-channel block threadgroup memory, 32 → 16.25 KB (better occupancy)</td><td class="num">12.1 ms</td></tr>
+                <tr><td>Fused attention block for the 64- and 128-channel stages</td><td class="num">10.1 ms</td></tr>
+                <tr><td>Cheaper E4M3 rounding</td><td class="num">5.8 ms</td></tr>
+                <tr><td>Split-block feed-forward as one kernel</td><td class="num">2.5 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The validation pass measured the bare network at <strong>94.2 → 63.3&nbsp;ms (−33%)</strong> at
+            1920&nbsp;px. The new kernels were faster in 40 of 40 paired frames. That is a quieter, bare-network benchmark,
+            so compare it with its own baseline, not with the round 2 chart. At 1472&nbsp;px under Smooth Motion,
+            refreshes went from 15 to 20 a second, and median residual age from 117 to 83&nbsp;ms.
+          </p>
+
+          <h3>Tone Glide: fix the step, not the speed</h3>
+          <p>
+            If the visible artifact is a tone step on landing, ease the tone in. The first version faded between old and
+            new residuals and barely helped: the landing step went from 0.00555 to only 0.00389. The version that shipped
+            blends from <em>what was actually on screen</em>. It cut the landing step to <strong>0.00223</strong>, which is
+            lower than the 0.00274 you get by running the network on every single frame. It costs a few percent of mean
+            error.
+          </p>
+          <p>
+            Validation caught a bug along the way: the glide stalled on repeated captures, which in the 30-in-60 case means
+            every other frame. That's fixed, and Tone Glide is on by default.
+          </p>
+
+          <h3>What didn't help, and the student model</h3>
+          <ul>
+            <li>
+              <strong>Ambiguity Guard</strong>, extra rejection at uncertain motion edges: no measurable effect, with
+              results identical to five decimal places on four clips.
+            </li>
+            <li>
+              <strong>A CPU DIS optical-flow estimator</strong>: the implementation was reported as about 2× cheaper.
+              Independent validation measured it <em>slower</em> (10.1 vs 6.9&nbsp;ms inside Smooth Motion) and worse on
+              every moving clip. Both features stay available to the diagnostics only.
+            </li>
+            <li>
+              <strong>A student model.</strong> We distilled NR into a tiny HDRNet-style bilateral-grid network, about
+              186k parameters, running in Metal at about <strong>1&nbsp;ms per 1080p frame</strong>. That's fast enough to
+              run on every frame. On held-out footage it didn't beat Smooth Motion: 0.00692 vs 0.00671 mean error.
+              Part of the reason is the data. None of the training clips were raw game captures. It ships off and hidden,
+              with a <em>Record Raw Frames</em> option to collect real training data.
+            </li>
+          </ul>
+          <p>
+            Round 3 also moved processing off the main thread and drew the overlay straight into Metal layers. It added a
+            telemetry log with per-capture latency, more processing sizes, and a fullscreen output mode, because playing
+            in a window gets old.
+          </p>
+
+          <h2>How the work was actually done</h2>
+          <p>
+            I should be upfront: I wrote very little of this code by hand. My role was direction, taste and verification.
+            The implementation came from AI coding agents in a deliberate structure:
+          </p>
+          <ul>
+            <li><strong>Codex</strong> did the first profiling pass and found the cheap wins.</li>
+            <li>
+              <strong>Fable 5.2</strong> agents did the open-ended research rounds, Smooth Motion and the matrix-unit
+              rewrite, often overnight.
+            </li>
+            <li>
+              <strong>Claude Opus 5.5</strong> in Claude Code orchestrated. It implemented round 3 in three parallel
+              worktrees, and then a <em>different</em> model validated the result independently.
+            </li>
+          </ul>
+          <p>Two things made that work rather than produce confident nonsense:</p>
+          <ol>
+            <li>
+              <strong>A replay harness and paired A/B runs for every claim.</strong> Agents are as good at believing a
+              noisy number as people are. Interleaved, same-frame comparisons removed the arguments.
+            </li>
+            <li>
+              <strong>The implementer never validates its own work.</strong> The "2× cheaper" optical-flow estimator, the
+              stalled Tone Glide and a raw-frame recorder that kept up with only 24.5 frames/s were all caught by the
+              independent validation pass, not by the agent that wrote them.
+            </li>
+          </ol>
+          <p>
+            One side effect: a GPU benchmark fleet is a superb way to drain a laptop. A run of benchmarks and training on
+            battery took mine from 98% to 41% in 76 minutes. Plug in first.
+          </p>
+
+          <h2>Where it stands</h2>
+          <p>
+            The harness numbers are the ceiling, not the floor. Live, the network shares the GPU with the game stream and
+            with screen capture itself, and measured about 2× slower than in the harness. That gap is still not fully
+            explained. In practice, Smooth Motion with 60 FPS capture at 1600&nbsp;px is the sweet spot. 1920&nbsp;px
+            works if the network keeps up around 10 refreshes a second.
+          </p>
+          <p>What I'd take from this into any realtime ML system:</p>
+          <ul>
+            <li>
+              <strong>Decouple presentation from inference.</strong> The 5× frame-rate win came from architecture, not from
+              a faster model.
+            </li>
+            <li>
+              <strong>Define the artifact before optimising for it.</strong> "Smear" turned out to mean residual age plus a
+              tone step. Once that was measurable, the fix was obvious.
+            </li>
+            <li>
+              <strong>Check where the hardware is idle.</strong> The matrix units were sitting there. Fusion mattered more
+              than raw throughput.
+            </li>
+            <li><strong>Keep a list of what didn't work, with numbers.</strong> It stops you trying it again.</li>
+          </ul>
+          <p>
+            The source, including all the diagnostics (<code>--smooth-test</code>, <code>--benchmark --step</code>,
+            telemetry), is on
+            <a href="https://github.com/rajparekh07/dlss5-macos-overlay" target="_blank" rel="noreferrer">GitHub</a>.
+            Round 2 is in
+            <a href="https://github.com/rajparekh07/dlss5-macos-overlay/pull/1" target="_blank" rel="noreferrer">PR #1</a>
+            and round 3 in
+            <a href="https://github.com/rajparekh07/dlss5-macos-overlay/pull/2" target="_blank" rel="noreferrer">PR #2</a>.
+          </p>
+        </div>
+
+        <footer class="post-footer">
+          <a href="../">← All writing</a>
+          <a href="mailto:raj@parekh.co">Questions or ideas? raj@parekh.co</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-copy">
+        <p>© 2026 Raj Parekh</p>
+        <p class="trademark-note">DLSS is a trademark of NVIDIA Corporation. DLSS 5 — Apple Silicon is an independent open-source project and is not affiliated with or endorsed by NVIDIA or Apple. Other names are trademarks of their respective owners.</p>
+      </div>
+      <div>
+        <a href="https://github.com/rajparekh07" target="_blank" rel="me noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/rajparekh07" target="_blank" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="mailto:raj@parekh.co">Email <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
