@@ -420,6 +420,28 @@
   line-height: 1.5;
 }
 
+/* Gameplay clip */
+.video-figure {
+  padding: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.video-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 766;
+  background: var(--ink);
+}
+
+.video-figure figcaption {
+  margin: 0;
+  padding: 14px 18px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
 .post-footer {
   max-width: var(--measure);
   margin-top: 72px;
