@@ -76,7 +76,7 @@
 
 .post-header {
   max-width: 900px;
-  margin-bottom: 56px;
+  margin-bottom: 44px;
 }
 
 .post-header .section-index {
@@ -420,26 +420,27 @@
   line-height: 1.5;
 }
 
-/* Gameplay clip */
-.video-figure {
-  padding: 0;
-  overflow: hidden;
-  background: var(--ink);
+/* Hero gameplay player: spans the full content column */
+.post-hero {
+  margin: 0 0 64px;
 }
 
-.video-figure video {
+.post-hero video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1440 / 766;
+  aspect-ratio: 1440 / 772;
+  border-radius: 6px;
   background: var(--ink);
+  object-fit: cover;
 }
 
-.video-figure figcaption {
-  margin: 0;
-  padding: 14px 18px 16px;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+.post-hero figcaption {
+  max-width: var(--measure);
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .post-footer {
@@ -466,6 +467,18 @@
 }
 
 @media (max-width: 620px) {
+  .post-hero {
+    margin-inline: -22px;
+  }
+
+  .post-hero video {
+    border-radius: 0;
+  }
+
+  .post-hero figcaption {
+    padding-inline: 22px;
+  }
+
   .post-body {
     font-size: 1rem;
   }
@@ -503,5 +516,15 @@
   .swatch {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 380px) {
+  .post-hero {
+    margin-inline: -18px;
+  }
+
+  .post-hero figcaption {
+    padding-inline: 18px;
   }
 }

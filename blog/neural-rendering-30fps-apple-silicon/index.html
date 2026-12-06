@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../styles.css?v=20260905-personal" />
-    <link rel="stylesheet" href="../blog.css" />
+    <link rel="stylesheet" href="../blog.css?v=20261206" />
     <title>Making a neural renderer keep up with a 30 FPS game on a MacBook | Raj Parekh</title>
     <script type="application/ld+json">
       {
@@ -78,6 +78,38 @@
           </div>
         </header>
 
+        <figure class="post-hero">
+          <video
+            id="hero-video"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1440"
+            height="772"
+            poster="media/gameplay-poster.jpg?v=2"
+            style="display: block; width: 100%; max-width: 100%; height: auto"
+            aria-describedby="hero-caption"
+          >
+            <source src="media/gameplay-av1.mp4?v=2" type='video/mp4; codecs="av01.0.08M.10"' />
+            <source src="media/gameplay-h264.mp4?v=2" type="video/mp4" />
+            <a href="media/gameplay-h264.mp4?v=2">Download the clip (MP4)</a>
+          </video>
+          <figcaption id="hero-caption">
+            The fork running live over PS Remote Play on an M5 Pro. A 45-second screen recording, compressed for the web,
+            so fine detail is softer than on the Mac. Gameplay footage belongs to its publisher.
+          </figcaption>
+        </figure>
+        <script>
+          (() => {
+            const v = document.getElementById("hero-video");
+            const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const saveData = navigator.connection && navigator.connection.saveData;
+            if (v && !calm && !saveData) v.play().catch(() => {});
+          })();
+        </script>
+
         <div class="post-body">
           <p>
             <a href="https://github.com/gtrg55/dlss5-macos-overlay" target="_blank" rel="noreferrer">DLSS 5 — Apple Silicon</a>
@@ -108,29 +140,6 @@
             come from replaying a recorded 1080p gameplay clip through the real pipeline without screen
             capture, so runs are repeatable and comparable.
           </p>
-
-          <figure class="figure video-figure">
-            <video
-              controls
-              muted
-              loop
-              playsinline
-              preload="none"
-              width="1440"
-              height="766"
-              poster="media/gameplay-poster.jpg"
-              aria-describedby="gameplay-caption"
-            >
-              <source src="media/gameplay-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
-              <source src="media/gameplay-h264.mp4" type="video/mp4" />
-              <a href="media/gameplay-h264.mp4">Download the clip (MP4)</a>
-            </video>
-            <figcaption id="gameplay-caption">
-              The fork running live over PS Remote Play on an M5 Pro: 45 seconds of a screen recording, with the window
-              title bar cropped and the video compressed for the web, so fine detail is softer than on the Mac.
-              Gameplay footage belongs to its publisher.
-            </figcaption>
-          </figure>
 
           <h2>The pipeline</h2>
           <p>Each captured frame goes through roughly these stages:</p>
