@@ -473,6 +473,36 @@
   background: #fff;
 }
 
+/* App screenshots inside a post */
+.post-shots {
+  margin: 2em 0 2.2em;
+}
+
+.post-shots-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.post-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.post-shots-single img {
+  max-width: 260px;
+}
+
+.post-shots figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 960px) {
   .post,
   .blog-index {
