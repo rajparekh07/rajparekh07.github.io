@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f2eb" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Raj Parekh" />
+    <meta
+      name="description"
+      content="A trip plan should be something you open instantly, not something you hunt for."
+    />
+    <meta property="og:title" content="Why I built Plotto" />
+    <meta property="og:description" content="A trip plan should be something you open instantly, not something you hunt for." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://raj.parekhs.co/blog/why-i-built-plotto/" />
+    <meta property="og:site_name" content="Raj Parekh" />
+    <meta property="og:image" content="https://raj.parekhs.co/blog/why-i-built-plotto/media/plotto-orchestration.png" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:author" content="Raj Parekh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Why I built Plotto" />
+    <meta name="twitter:image" content="https://raj.parekhs.co/blog/why-i-built-plotto/media/plotto-orchestration.png" />
+    <link rel="canonical" href="https://raj.parekhs.co/blog/why-i-built-plotto/" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css?v=20260905-personal" />
+    <link rel="stylesheet" href="../blog.css?v=20261211" />
+    <title>Why I built Plotto | Raj Parekh</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Why I built Plotto",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": { "@type": "Person", "name": "Raj Parekh", "url": "https://raj.parekhs.co/" },
+        "mainEntityOfPage": "https://raj.parekhs.co/blog/why-i-built-plotto/",
+        "image": "https://raj.parekhs.co/blog/why-i-built-plotto/media/plotto-orchestration.png",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Raj Parekh, home"><span class="monogram" aria-hidden="true">rp<span>.</span></span><span>Raj Parekh<small>Software engineer</small></span></a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../#experience">Experience</a>
+        <a href="../../#expertise">Expertise</a>
+        <a href="../../#education">Education</a>
+        <a href="../../#research">Research</a>
+        <a href="../" aria-current="page">Writing</a>
+      </nav>
+      <a class="nav-resume" href="mailto:raj@parekh.co">Contact <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <p class="section-index">Writing / Building</p>
+          <h1>Why I built Plotto</h1>
+          <div class="post-meta">
+            <time datetime="2026-12-11">11 December 2026</time>
+            <span>6 min read</span>
+            <a href="https://apps.apple.com/us/app/plotto-trip-in-your-hands/id6844098808" target="_blank" rel="noreferrer">Plotto on the App Store ↗</a>
+          </div>
+        </header>
+
+        <div class="post-body">
+          <h2>The airport problem</h2>
+          <p>
+            You’re in a cab to the airport, running late, and you need the address of a hotel you booked weeks ago. You
+            planned this trip with an AI, but the itinerary is buried in a chat history, behind a link, waiting on a loading
+            spinner that fails on spotty cell service.
+          </p>
+          <p>
+            That moment is why I built Plotto. A trip plan should be something you open instantly, not something you hunt
+            for.
+          </p>
+
+          <h2>What I tried before</h2>
+          <p>Planning trips with AI works well. The problem is everything that happens after the planning phase.</p>
+          <ul>
+            <li>
+              Claude artifacts and GPT-generated sites look great, but they are just links inside a chat. Useless when
+              you’re rushing to a gate with no signal.
+            </li>
+            <li>
+              Saving them for offline use gives you a dead page. Map and booking links break, and you can’t edit anything
+              without going back to the AI.
+            </li>
+            <li>
+              Editing is fragile. Change one dinner reservation, and the entire page regenerates—often breaking something
+              else quietly in the background.
+            </li>
+          </ul>
+          <p>The plan wasn’t the issue. Where the plan lived was the issue.</p>
+
+          <h2>What Plotto is</h2>
+          <p>
+            Plotto is a native iPhone trip planner you populate by talking to the AI you already use. You plan with Claude,
+            and the itinerary lands in Plotto as a real app: days mapped out, timelines overlaid, offline-first.
+          </p>
+          <p>
+            It opens instantly in a dead zone. Every stop has an address and a map pin, every transfer has a route, and the
+            “Open in Maps” links actually work. It’s also completely free, and it will stay that way. It runs on a single
+            server and database, so hosting costs are negligible.
+          </p>
+          <p>Plotto 1.0 went live on the App Store on December 10, 2026.</p>
+
+          <h2>What makes it different</h2>
+          <h3>AI-Native Architecture</h3>
+          <p>
+            There are no forms. Tell Claude, “Plan three days in London, slow mornings, one good dinner,” and it builds the
+            trip in Plotto. Need to swap a museum? Just ask, and only that part updates. Every version is saved, so bad edits
+            are easily undone.
+          </p>
+          <p>
+            Plotto uses the Model Context Protocol (MCP). It’s live in Claude’s directory as a connector, with a ChatGPT
+            plugin in review.
+          </p>
+          <p>
+            The AI doesn’t just push data; it designs the UI. The app uses nested native SwiftUI components, and the backend
+            tells the app how to arrange them. A ski trip looks entirely different from a Tokyo food tour, all without
+            requiring an App Store update. The MCP server acts as a strict guardrail: if a transfer lacks routing steps or a
+            location is missing coordinates, it rejects the payload and tells the LLM exactly how to fix it.
+          </p>
+
+          <h3>Multiplayer by Default</h3>
+          <p>
+            Most trips involve other people, meaning plans usually scatter across group chats—a link here, a screenshot
+            there, and three conflicting versions of the itinerary.
+          </p>
+          <p>
+            In Plotto, the trip is the shared source of truth. Send an invite link (valid for 7 days, single-use). Once they
+            accept, the trip lives offline on their phone too.
+          </p>
+          <ul>
+            <li><strong>Live sync:</strong> When the plan changes, everyone’s phone updates instantly.</li>
+            <li><strong>Shared state:</strong> Anyone can check off tasks, like marking museum tickets as booked.</li>
+            <li><strong>Audit log:</strong> Every change is attributed. You always know who moved dinner.</li>
+            <li>
+              <strong>Personal AI context:</strong> The shared trip appears in your friends’ own AI assistants, so they can
+              just ask their bot what’s on the schedule for tomorrow.
+            </li>
+          </ul>
+          <p>One owner shapes the trip and can invite up to ten people. A group of six no longer ends up with six different plans.</p>
+
+          <h2>Building Plotto: The “software factory” experiment</h2>
+          <p>
+            I also built Plotto to test a concept: a “software factory” where AI agents write the code, and I set the
+            direction and review the output.
+          </p>
+          <p>I’d tried this before and hit the same three walls every time:</p>
+          <ol>
+            <li><strong>Context drift:</strong> The agent forgets the architecture after an hour and starts solving the wrong problem.</li>
+            <li><strong>Wrong directions:</strong> Agents run with bad assumptions and write hundreds of lines of useless code before I notice.</li>
+            <li><strong>Code slop:</strong> Unreviewed, duplicated, half-finished garbage piles up until the repo is unmanageable.</li>
+          </ol>
+          <p>This time, the fix wasn’t a better prompt. It was better structure.</p>
+
+          <h2>The Stack &amp; Workflow</h2>
+          <p>I used Duet as the orchestrator, Linear as the shared brain, and single-purpose agents for execution.</p>
+          <figure class="post-figure">
+            <a href="media/plotto-orchestration.png"><img
+              src="media/plotto-orchestration.png"
+              width="2800"
+              height="2120"
+              loading="lazy"
+              alt="How Plotto gets built: Duet orchestrates, Linear is the brain, an agent on each machine"
+            /></a>
+          </figure>
+          <ul>
+            <li><strong>Duet (Orchestrator):</strong> The only interface I talk to. It translates my requests into tickets and assigns them.</li>
+            <li><strong>Linear (The Brain):</strong> Agents read tickets and spec docs, not a sprawling chat history. They start with exact context.</li>
+            <li>
+              <strong>Cloud Agents:</strong> Built the Go/SQLite backend in Docker. Since I don’t need to read it, they
+              worked in parallel in whatever way was simplest for them.
+            </li>
+            <li><strong>Mac Agents:</strong> Built the SwiftUI app via Xcode and the simulator.</li>
+            <li><strong>Verification:</strong> Every UI build generates screenshots compared directly against the design. Nothing merges without passing.</li>
+            <li><strong>VPS Agents:</strong> Handled the Hetzner/Cloudflare deployment. Deploys only trigger from <code>main</code>.</li>
+            <li>
+              <strong>Me:</strong> I tested in batches via TestFlight. Bugs became new Linear tickets. (For emergency manual
+              overrides, I used Rex and Tailscale to access any machine locally).
+            </li>
+          </ul>
+
+          <h2>The Loop</h2>
+          <p>Nothing was built ad hoc. Every feature followed a strict path:</p>
+          <figure class="post-figure">
+            <a href="media/plotto-build-loop.png"><img
+              src="media/plotto-build-loop.png"
+              width="2800"
+              height="1200"
+              loading="lazy"
+              alt="Every ticket takes the same road: design, ticket, build, review with screens, clips and UI tests, main, deploy, batch test"
+            /></a>
+          </figure>
+          <ol>
+            <li><strong>Design first.</strong></li>
+            <li><strong>Ticket created</strong> with the design attached.</li>
+            <li><strong>Agent builds it.</strong></li>
+            <li><strong>Review:</strong> Simulator screenshots, end-to-end UI tests, accessibility checks, and a code review by a separate “clean” agent.</li>
+            <li><strong>Merge to main.</strong> No PRs—the automated tests are the gate.</li>
+            <li><strong>Auto-deploy</strong> by the cloud coordinator.</li>
+            <li><strong>Manual batch testing.</strong></li>
+          </ol>
+          <p>If a review fails, it loops back with comments attached to the ticket. No starting over in a new chat.</p>
+
+          <h2>What screenshots missed</h2>
+          <p>
+            It wasn’t flawless. Screen-based reviews have blind spots. When I tested physical builds on my iPhone, I found
+            things Claude couldn’t see: jarring map snaps instead of smooth glides, flickering list transitions, the map
+            framing the Sahara during a Tallinn-to-London layover, and unreachable scroll stops.
+          </p>
+          <p>To fix this, we upgraded the verification loop:</p>
+          <ul>
+            <li><strong>Screen recordings:</strong> I recorded bugs, and Claude analyzed them frame-by-frame. (Effective, but slow).</li>
+            <li><strong>End-to-end UI tests:</strong> Xcode tests now physically drive the app (swiping, dragging, undoing).</li>
+            <li><strong>Accessibility audits:</strong> Automated checks on every screen for tap targets and text scaling on max/min screen sizes.</li>
+            <li><strong>Camera logs:</strong> Debug builds log every map movement to catch non-animated jumps.</li>
+          </ul>
+          <p>A full UI run takes ~30 minutes, so next up is a 2-minute smoke run on every merge, with the full suite running nightly.</p>
+
+          <h2>The Result</h2>
+          <p>
+            160 tickets, 300 commits, 4 days, and one $100 Claude Max plan later, Plotto was live on the App Store (two days
+            before my own London trip).
+          </p>
+
+          <h2>Try it</h2>
+          <p>
+            Plotto is free on the App Store:
+            <a href="https://apps.apple.com/us/app/plotto-trip-in-your-hands/id6844098808" target="_blank" rel="noreferrer">Plotto: Trip in your hands</a>.
+          </p>
+          <ul>
+            <li><strong>Website:</strong> <a href="https://getplotto.app" target="_blank" rel="noreferrer">getplotto.app</a></li>
+            <li>
+              <strong>Plan with Claude:</strong> Add the Plotto connector from the directory (setup:
+              <a href="https://getplotto.app/setup" target="_blank" rel="noreferrer">getplotto.app/setup</a>).
+            </li>
+            <li><strong>Plan with ChatGPT:</strong> Coming once the plugin clears review.</li>
+          </ul>
+          <p>If you try it, I’d love to hear what broke. Write to me at <a href="mailto:human@getplotto.app">human@getplotto.app</a>.</p>
+        </div>
+
+        <footer class="post-footer">
+          <a href="../">← All writing</a>
+          <a href="mailto:raj@parekh.co">Questions or ideas? raj@parekh.co</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-copy">
+        <p>© 2026 Raj Parekh</p>
+      </div>
+      <div>
+        <a href="https://github.com/rajparekh07" target="_blank" rel="me noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/rajparekh07" target="_blank" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="mailto:raj@parekh.co">Email <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
