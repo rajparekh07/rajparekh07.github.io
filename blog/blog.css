@@ -459,6 +459,20 @@
   color: var(--rust);
 }
 
+/* Diagrams inside a post */
+.post-figure {
+  margin: 2em 0 2.2em;
+}
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
 @media (max-width: 960px) {
   .post,
   .blog-index {
