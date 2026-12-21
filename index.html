@@ -87,8 +87,8 @@
             "familyName": "Parekh",
             "jobTitle": "Senior Software Engineer",
             "url": "https://raj.parekhs.co/",
-            "email": "mailto:raj@parekh.co",
-            "description": "Senior software engineer on the Bolt Food Marketplace team, specializing in backend services, event-driven systems, and reliability.",
+            "email": "mailto:raj@parekhs.co",
+            "description": "Senior software engineer on the Bolt Food Marketplace team, building backend services, event-driven systems and LLM workflows, and the maker of Plotto.",
             "homeLocation": {
               "@type": "Place",
               "name": "Tallinn, Estonia"
@@ -179,7 +179,7 @@
           <a href="/#experience">Work</a>
           <a href="/#projects">Projects</a>
           <a href="/blog/">Writing</a>
-          <a class="nav-cta" href="mailto:raj@parekh.co">Contact</a>
+          <a class="nav-cta" href="mailto:raj@parekhs.co">Contact</a>
         </nav>
       </div>
     </header>
@@ -190,12 +190,12 @@
           <p class="label"><span>Senior Software Engineer at Bolt</span><span class="sep" aria-hidden="true">·</span><span>Tallinn, Estonia</span></p>
           <h1 id="hero-title">Reliable systems, and AI agents that hold up in <em>production.</em></h1>
           <p class="hero-lede">
-            I work on Bolt Food’s marketplace: the backend services that match orders with couriers, and LLM
-            workflows that do real work in production. On my own time I build Plotto, an AI trip planner for
-            iPhone.
+            I work on Bolt Food’s courier app and marketplace, in 16+ countries and 300+ cities. On my own time I
+            build things like Plotto, an AI trip planner for iPhone, and a neural renderer that keeps up with a
+            30 FPS game on a MacBook.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/blog/">Read my writing <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#projects">See what I’ve built <span class="arrow" aria-hidden="true">↓</span></a>
             <a class="btn" href="https://github.com/rajparekh07" rel="me">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="btn" href="https://www.linkedin.com/in/rajparekh07" rel="me">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
@@ -221,57 +221,170 @@
         </aside>
       </section>
 
-      <div class="stats" role="list" aria-label="Selected results">
-        <div role="listitem"><strong>99%+</strong><span>Courier app stability at Bolt, up from about 90%</span></div>
-        <div role="listitem"><strong>&lt;100 ms</strong><span>P98 response time at Pipedrive, down from 600 ms</span></div>
-        <div role="listitem"><strong>100+ h</strong><span>Of manual marketplace work automated with language models</span></div>
-        <div role="listitem"><strong>30k+</strong><span>Daily active users on the MCQdb apps I shipped</span></div>
-      </div>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="section-head">
-          <h2 id="projects-title">Projects</h2>
-          <span class="label">Built outside work</span>
+          <h2 id="projects-title">Things I’ve built</h2>
+          <span class="label">On my own time</span>
         </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-media phones">
-              <img src="/assets/img/plotto-day-map.webp" width="440" height="956" alt="Plotto showing one day of a trip on a map, with its timeline" loading="lazy" decoding="async" />
-              <img src="/assets/img/plotto-trips.webp" width="440" height="956" alt="Plotto's list of trips" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="label">iPhone app · 2026</p>
-              <h3>Plotto</h3>
-              <p>
-                I wanted my hotel address one tap away, even without a signal. Plotto turns a trip planned in an AI
-                chat into a day-by-day map and timeline that lives on your phone. Claude builds and edits it over MCP,
-                and it stays free.
-              </p>
-              <div class="card-links">
-                <a class="text-link" href="https://apps.apple.com/us/app/plotto-trip-in-your-hands/id6844098808">App Store <span class="arrow" aria-hidden="true">↗</span></a>
-                <a class="text-link" href="/blog/why-i-built-plotto/">Why I built it <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-            </div>
-          </article>
 
+        <article class="feature">
+          <div class="feature-media">
+            <img src="/assets/img/plotto-trips.webp" width="440" height="956" alt="Plotto's list of trips on a world map" loading="lazy" decoding="async" />
+            <img src="/assets/img/plotto-day-map.webp" width="440" height="956" alt="Plotto showing one day of a trip on a map, with its timeline" loading="lazy" decoding="async" />
+            <img src="/assets/img/plotto-stop.webp" width="440" height="956" alt="One stop in Plotto, with its address and route" loading="lazy" decoding="async" />
+          </div>
+          <div class="feature-body">
+            <p class="label"><span class="dot" aria-hidden="true"></span>Live on the App Store</p>
+            <h3>Plotto</h3>
+            <p class="feature-lede">
+              Plan a trip by talking to Claude, and it lands on your iPhone as a real app: every day on a map, with a
+              timeline, that opens instantly with no signal. Free, and it will stay that way.
+            </p>
+            <ul class="feature-points">
+              <li><b>Offline-first.</b> Every stop has an address and a pin, every transfer has a route, and Open in Maps works.</li>
+              <li><b>Edited by asking.</b> Plotto’s MCP connector is live in Claude’s directory. Ask for a change and only that part updates, with every version kept.</li>
+              <li><b>The AI lays out the screen.</b> The server arranges nested native SwiftUI components, so a ski trip and a food tour look different without an App Store update.</li>
+              <li><b>Shared trips.</b> Invite up to ten people. Changes sync live, and every change shows who made it.</li>
+            </ul>
+            <div class="chips"><span>SwiftUI</span><span>Go</span><span>SQLite</span><span>MCP</span><span>Docker</span><span>Cloudflare</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="https://apps.apple.com/us/app/plotto-trip-in-your-hands/id6844098808">Get it on the App Store <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="/blog/why-i-built-plotto/">How I built it with agents <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="cards">
           <article class="card">
             <div class="card-media">
               <img src="/assets/img/neural-poster.webp" width="960" height="515" alt="A game frame with the neural renderer overlay running on a MacBook" loading="lazy" decoding="async" />
             </div>
             <div class="card-body">
-              <p class="label">Experiment · Metal + MLX</p>
+              <p class="label">Open source · Metal + MLX · 2026</p>
               <h3>A neural renderer at 30 FPS on a MacBook</h3>
               <p>
-                It started at 2.8 frames per second. I separated display from inference, wrote Metal 4 kernels for
-                the matrix units and measured smear instead of guessing, until every frame of a 30 FPS game reached
-                the screen.
+                My fork of an open-source neural image enhancer went from 2.8 frames per second to every frame of a
+                30 FPS game on screen. I separated display from inference and wrote Metal 4 kernels for the matrix
+                units.
               </p>
+              <div class="mini-stats">
+                <div><strong>2.8 → 30</strong><span>FPS shown</span></div>
+                <div><strong>8–10 ms</strong><span>Capture to display</span></div>
+              </div>
               <div class="card-links">
                 <a class="text-link" href="/blog/neural-rendering-30fps-apple-silicon/">Read the write-up <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="text-link" href="https://github.com/rajparekh07/dlss5-macos-overlay">Source <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="research">
+            <div class="card-media type" aria-hidden="true">
+              <span class="glyph">O</span>
+              <span class="type-caption">Language · interpreter · web app</span>
+            </div>
+            <div class="card-body">
+              <p class="label">Research · IEEE ICACCS 2020</p>
+              <h3>Orion</h3>
+              <p>
+                How can beginners practise logic while learning to program? With Dharmil Khandhar and Meera Narvekar,
+                I co-authored a paper on Language O, its interpreter and a web app for solving programming problems.
+              </p>
+              <div class="card-links">
+                <a class="text-link" href="https://ieeexplore.ieee.org/document/9074433/">Read the paper <span class="arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
         </div>
+      </section>
+
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head">
+          <h2 id="experience-title">Work</h2>
+          <span class="label">6+ years</span>
+        </div>
+        <ol class="jobs">
+          <li class="job">
+            <div>
+              <h3>Bolt Food</h3>
+              <p class="role">Senior Software Engineer, Marketplace</p>
+              <p class="label when">Nov 2024 — Present</p>
+            </div>
+            <div>
+              <h4>The courier app and the marketplace behind it</h4>
+              <p>
+                My team owns Bolt Food’s courier app, used in 16+ countries and 300+ cities across Europe and Africa,
+                and the services that balance food orders with courier supply in real time. I build TypeScript and
+                Node.js services and React Native features, and I’m on call for them.
+              </p>
+              <ul class="job-points">
+                <li>Raised courier app stability from about 90% to over 99% by fixing failures in startup, location, maps, chat and order flows.</li>
+                <li>Led short-term demand and supply forecasting, so local teams can plan couriers ahead of busy hours.</li>
+                <li>Built, on my own, a store of hourly weather data for every city, for forecasting and other teams to use.</li>
+                <li>Built LLM workflows that automate routine marketplace-balancing work, run through Slack.</li>
+              </ul>
+              <details>
+                <summary>More at Bolt</summary>
+                <p>
+                  I led the move of courier earnings and order services to more than one currency for Bulgaria’s switch
+                  from the lev to the euro. I also made couriers’ order history more resilient by replicating its data
+                  through events, with reconciliation and idempotent handling of duplicate and out-of-order events.
+                </p>
+              </details>
+            </div>
+            <div class="metric"><strong>99%+</strong><span>Courier app stability</span></div>
+          </li>
+          <li class="job">
+            <div>
+              <h3>Pipedrive</h3>
+              <p class="role">Software Engineer, promoted to Senior</p>
+              <p class="label when">May 2022 — Nov 2024</p>
+            </div>
+            <div>
+              <h4>The path from landing page to signup</h4>
+              <p>
+                My team owned Pipedrive’s public website and signup funnel, where a slow or failed page means a lost
+                signup. We measured ourselves on uptime, response time, Core Web Vitals and failed signups.
+              </p>
+              <ul class="job-points">
+                <li>Cut P98 response time from 600 ms to under 100 ms by redesigning caching, database queries and how pages were served.</li>
+                <li>Led the rebuild of the public website’s theme library and brought 75% of URLs into the good range for Core Web Vitals.</li>
+                <li>Built an LLM-based translation system that brought the knowledge base to readers in 22 languages.</li>
+              </ul>
+              <details>
+                <summary>More at Pipedrive</summary>
+                <p>
+                  I owned public-web security, including bot protection, email verification and reCAPTCHA, and led
+                  GDPR-compliant consent and preference management across the public website. I also worked on
+                  moving subscriptions to Zuora.
+                </p>
+              </details>
+            </div>
+            <div class="metric"><strong>&lt;100 ms</strong><span>P98 response time</span></div>
+          </li>
+          <li class="job">
+            <div>
+              <h3>MCQdb</h3>
+              <p class="role">Software Development Engineer I</p>
+              <p class="label when">Jul 2020 — May 2022</p>
+            </div>
+            <div>
+              <h4>Exam-prep apps for five markets</h4>
+              <p>
+                I built full stack across hybrid apps, web apps and data-driven backends, including
+                <a class="text-link" href="https://pre-pg.com/">Pre PG</a> for medical entrance exams and
+                <a class="text-link" href="https://darwin.mcqdb.com/">Darwin</a>.
+              </p>
+              <ul class="job-points">
+                <li>Shipped iOS and Android apps for five exam markets, with 30,000+ daily active users.</li>
+                <li>Built forums, group chat, referrals, notifications, payments and social sign-in, so students could study together in one app.</li>
+              </ul>
+            </div>
+            <div class="metric"><strong>30k+</strong><span>Daily active users</span></div>
+          </li>
+        </ol>
       </section>
 
       <section class="section" id="writing" aria-labelledby="writing-title">
@@ -303,80 +416,6 @@
         </ul>
       </section>
 
-      <section class="section" id="experience" aria-labelledby="experience-title">
-        <div class="section-head">
-          <h2 id="experience-title">Work</h2>
-          <span class="label">Since 2020</span>
-        </div>
-        <ol class="jobs">
-          <li class="job">
-            <div>
-              <h3>Bolt Food</h3>
-              <p class="role">Senior Software Engineer</p>
-              <p class="label when">Nov 2024 — Present</p>
-            </div>
-            <div>
-              <h4>Keeping deliveries moving</h4>
-              <p>
-                When demand spikes, where will we need more couriers? I led forecasting work that brings weather data
-                into scheduled services, and built the monitoring for it in Prometheus.
-              </p>
-              <p>
-                On the courier app, I traced failures across startup, location, maps, chat and order flows. Fixing
-                them raised app stability from about 90% to over 99%.
-              </p>
-              <details>
-                <summary>More at Bolt</summary>
-                <p>
-                  I led the changes to courier earnings and order services for Bulgaria’s switch from the lev to the
-                  euro, so both services could handle more than one currency. I also automated recurring marketplace
-                  tasks with language models, saving over 100 hours of manual work.
-                </p>
-              </details>
-            </div>
-            <div class="metric"><strong>99%+</strong><span>Courier app stability</span></div>
-          </li>
-          <li class="job">
-            <div>
-              <h3>Pipedrive</h3>
-              <p class="role">Senior Software Engineer</p>
-              <p class="label when">May 2022 — Nov 2024</p>
-            </div>
-            <div>
-              <h4>Speeding up the slowest requests</h4>
-              <p>
-                At the 98th percentile, a request took 600 milliseconds. I changed how the public website cached
-                data, queried the database and served pages, and brought that figure below 100 milliseconds.
-              </p>
-              <details>
-                <summary>More at Pipedrive</summary>
-                <p>
-                  I led the rebuild of our shared theme library and helped bring 75% of URLs into the good range for
-                  Core Web Vitals on mobile and desktop. I also built a translation system that brought our knowledge
-                  base to readers in 22 languages.
-                </p>
-              </details>
-            </div>
-            <div class="metric"><strong>&lt;100 ms</strong><span>P98 response time</span></div>
-          </li>
-          <li class="job">
-            <div>
-              <h3>MCQdb</h3>
-              <p class="role">Software Development Engineer I</p>
-              <p class="label when">Jul 2020 — May 2022</p>
-            </div>
-            <div>
-              <h4>Building a place to study together</h4>
-              <p>
-                I shipped iOS and Android apps across five exam-prep markets, with forums, group chat and
-                notifications so students could discuss questions in the same app they used to practise.
-              </p>
-            </div>
-            <div class="metric"><strong>30k+</strong><span>Daily active users</span></div>
-          </li>
-        </ol>
-      </section>
-
       <section class="section split">
         <div id="expertise">
           <div class="section-head">
@@ -384,30 +423,22 @@
           </div>
           <dl class="toolkit">
             <dt>Backend</dt>
-            <dd class="chips"><span>TypeScript</span><span>Node.js</span><span>Go</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>SQLite</span></dd>
+            <dd class="chips"><span>TypeScript</span><span>Node.js</span><span>Go</span><span>Python</span><span>Java</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>gRPC</span><span>GraphQL</span></dd>
             <dt>Events</dt>
             <dd class="chips"><span>Kafka</span><span>RabbitMQ</span><span>Amazon SQS</span></dd>
             <dt>AI</dt>
-            <dd class="chips"><span>LLM agents</span><span>MCP</span><span>MLX</span><span>Metal</span></dd>
+            <dd class="chips"><span>Agentic workflows</span><span>MCP</span><span>OpenAI API</span><span>Claude Code</span><span>n8n</span><span>MLX</span><span>Metal</span></dd>
             <dt>Web &amp; mobile</dt>
-            <dd class="chips"><span>React</span><span>Next.js</span><span>React Native</span><span>Swift</span><span>SwiftUI</span></dd>
+            <dd class="chips"><span>React</span><span>Next.js</span><span>React Native</span><span>Vue</span><span>Swift</span><span>SwiftUI</span></dd>
             <dt>Operations</dt>
-            <dd class="chips"><span>AWS</span><span>Kubernetes</span><span>Docker</span><span>Cloudflare</span><span>Prometheus</span><span>Grafana</span></dd>
+            <dd class="chips"><span>AWS</span><span>Kubernetes</span><span>Docker</span><span>GitHub Actions</span><span>Cloudflare</span><span>Prometheus</span><span>Grafana</span></dd>
           </dl>
         </div>
         <div class="facts">
-          <div class="section-head" id="research">
-            <h2>Research &amp; education</h2>
+          <div class="section-head" id="education">
+            <h2>Education</h2>
           </div>
           <div>
-            <h3>Orion, IEEE ICACCS 2020</h3>
-            <p>
-              How can beginners practise logic while learning to program? With Dharmil Khandhar and Meera Narvekar,
-              I co-authored a paper on Language O, its interpreter and a web app for solving programming problems.
-            </p>
-            <a class="text-link" href="https://ieeexplore.ieee.org/document/9074433/">Read on IEEE Xplore <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div id="education">
             <h3>University of Mumbai</h3>
             <p>BE in Information Technology, 2020 · D. J. Sanghvi College of Engineering · 9.15/10</p>
           </div>
@@ -426,7 +457,7 @@
           <h2>Want to talk about agents, reliability or Plotto?</h2>
           <p>Email is the best way to reach me.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:raj@parekh.co">raj@parekh.co <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="mailto:raj@parekhs.co">raj@parekhs.co <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="footer-meta">
