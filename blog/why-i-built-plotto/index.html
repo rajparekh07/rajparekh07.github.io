@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f2eb" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="author" content="Raj Parekh" />
     <meta
       name="description"
@@ -22,12 +23,11 @@
     <meta name="twitter:title" content="Why I built Plotto" />
     <meta name="twitter:image" content="https://raj.parekhs.co/blog/why-i-built-plotto/media/plotto-orchestration.png" />
     <link rel="canonical" href="https://raj.parekhs.co/blog/why-i-built-plotto/" />
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../styles.css?v=20260905-personal" />
-    <link rel="stylesheet" href="../blog.css?v=20261211b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/site.css?v=20261221" />
+    <link rel="stylesheet" href="/blog/blog.css?v=20261221" />
     <title>Why I built Plotto | Raj Parekh</title>
     <script type="application/ld+json">
       {
@@ -47,18 +47,18 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="../../" aria-label="Raj Parekh, home"><span class="monogram" aria-hidden="true">rp<span>.</span></span><span>Raj Parekh<small>Software engineer</small></span></a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="../../#experience">Experience</a>
-        <a href="../../#expertise">Expertise</a>
-        <a href="../../#education">Education</a>
-        <a href="../../#research">Research</a>
-        <a href="../" aria-current="page">Writing</a>
-      </nav>
-      <a class="nav-resume" href="mailto:raj@parekh.co">Contact <span aria-hidden="true">↗</span></a>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Raj Parekh, home"><span class="mark" aria-hidden="true">RP</span><span class="brand-name">Raj Parekh</span></a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/#experience">Work</a>
+          <a href="/#projects">Projects</a>
+          <a href="/blog/">Writing</a>
+          <a class="nav-cta" href="mailto:raj@parekh.co">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <main id="main">
+    <main id="main" class="wrap">
       <article class="post">
         <header class="post-header">
           <p class="section-index">Writing / Building</p>
@@ -268,14 +268,17 @@
       </article>
     </main>
 
-    <footer class="footer">
-      <div class="footer-copy">
-        <p>© 2026 Raj Parekh</p>
-      </div>
-      <div>
-        <a href="https://github.com/rajparekh07" target="_blank" rel="me noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/rajparekh07" target="_blank" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href="mailto:raj@parekh.co">Email <span aria-hidden="true">↗</span></a>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-meta">
+          <span>© 2026 Raj Parekh · Tallinn</span>
+          <nav aria-label="Elsewhere">
+            <a href="https://github.com/rajparekh07" rel="me">GitHub</a>
+            <a href="https://www.linkedin.com/in/rajparekh07" rel="me">LinkedIn</a>
+            <a href="mailto:raj@parekh.co">Email</a>
+            <a href="/">Home</a>
+          </nav>
+        </div>
       </div>
     </footer>
   </body>

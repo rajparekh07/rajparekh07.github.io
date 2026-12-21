@@ -1,18 +1,14 @@
 {
-  "name": "Raj Parekh — Senior Software Engineer",
+  "name": "Raj Parekh",
   "short_name": "Raj Parekh",
-  "description": "Portfolio and professional profile of senior software engineer Raj Parekh.",
+  "description": "Raj Parekh, senior software engineer in Tallinn: reliable systems and AI agents in production.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f1ea",
-  "theme_color": "#f4f1ea",
+  "background_color": "#f6f5f1",
+  "theme_color": "#f6f5f1",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }

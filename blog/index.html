@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f2eb" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="author" content="Raj Parekh" />
     <meta name="description" content="Writing by Raj Parekh on performance, systems and applied AI." />
     <meta property="og:title" content="Writing | Raj Parekh" />
@@ -15,44 +16,42 @@
     <meta property="og:image" content="https://raj.parekhs.co/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://raj.parekhs.co/blog/" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=20260905-personal" />
-    <link rel="stylesheet" href="blog.css?v=20261206" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/site.css?v=20261221" />
+    <link rel="stylesheet" href="/blog/blog.css?v=20261221" />
     <title>Writing | Raj Parekh</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="../" aria-label="Raj Parekh, home"><span class="monogram" aria-hidden="true">rp<span>.</span></span><span>Raj Parekh<small>Software engineer</small></span></a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="../#experience">Experience</a>
-        <a href="../#expertise">Expertise</a>
-        <a href="../#education">Education</a>
-        <a href="../#research">Research</a>
-        <a href="./" aria-current="page">Writing</a>
-      </nav>
-      <a class="nav-resume" href="mailto:raj@parekh.co">Contact <span aria-hidden="true">↗</span></a>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Raj Parekh, home"><span class="mark" aria-hidden="true">RP</span><span class="brand-name">Raj Parekh</span></a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/#experience">Work</a>
+          <a href="/#projects">Projects</a>
+          <a href="/blog/" aria-current="page">Writing</a>
+          <a class="nav-cta" href="mailto:raj@parekh.co">Contact</a>
+        </nav>
+      </div>
     </header>
 
-    <main id="main" class="blog-index">
+    <main id="main" class="wrap blog-index">
       <p class="section-index">Writing</p>
       <h1>Notes from the work.</h1>
       <p class="lede">Performance, systems and applied AI: what I tried, what I measured, and what didn't work.</p>
 
-      <ul class="post-list">
+      <ul class="posts">
         <li>
           <a href="why-i-built-plotto/">
             <time datetime="2026-12-11">11 Dec 2026</time>
             <div>
               <h2>Why I built Plotto</h2>
-              <p>
-                A trip plan should be something you open instantly, not something you hunt for.
-              </p>
+              <p>A trip plan should be something you open instantly, not something you hunt for.</p>
             </div>
+            <span class="read">6 min</span>
           </a>
         </li>
         <li>
@@ -65,19 +64,23 @@
                 matrix-unit kernels, and measuring smear instead of guessing.
               </p>
             </div>
+            <span class="read">10 min</span>
           </a>
         </li>
       </ul>
     </main>
 
-    <footer class="footer">
-      <div class="footer-copy">
-        <p>© 2026 Raj Parekh</p>
-      </div>
-      <div>
-        <a href="https://github.com/rajparekh07" target="_blank" rel="me noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/rajparekh07" target="_blank" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href="mailto:raj@parekh.co">Email <span aria-hidden="true">↗</span></a>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-meta">
+          <span>© 2026 Raj Parekh · Tallinn</span>
+          <nav aria-label="Elsewhere">
+            <a href="https://github.com/rajparekh07" rel="me">GitHub</a>
+            <a href="https://www.linkedin.com/in/rajparekh07" rel="me">LinkedIn</a>
+            <a href="mailto:raj@parekh.co">Email</a>
+            <a href="/">Home</a>
+          </nav>
+        </div>
       </div>
     </footer>
   </body>

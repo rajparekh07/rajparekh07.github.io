@@ -1,15 +1,14 @@
-/* Blog pages: layered on top of /styles.css (tokens, sidebar header, footer). */
+/* Blog pages: layered on top of /assets/site.css, which defines the tokens used here. */
 
 :root {
   --series-upstream: #2f6fae;
   --series-fork: var(--rust);
-  --code-bg: #efe8dd;
   --measure: 700px;
 }
 
 .post,
 .blog-index {
-  padding: 8px 0 96px;
+  padding-bottom: 16px;
 }
 
 /* ---------- Blog index ---------- */
@@ -503,16 +502,9 @@
   line-height: 1.5;
 }
 
-@media (max-width: 960px) {
-  .post,
-  .blog-index {
-    padding-top: 42px;
-  }
-}
-
 @media (max-width: 620px) {
   .post-hero {
-    margin-inline: -22px;
+    margin-inline: -20px;
   }
 
   .post-hero video {
@@ -520,7 +512,7 @@
   }
 
   .post-hero figcaption {
-    padding-inline: 22px;
+    padding-inline: 20px;
   }
 
   .post-body {
@@ -563,12 +555,3 @@
   }
 }
 
-@media (max-width: 380px) {
-  .post-hero {
-    margin-inline: -18px;
-  }
-
-  .post-hero figcaption {
-    padding-inline: 18px;
-  }
-}
