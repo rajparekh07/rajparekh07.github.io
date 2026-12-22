@@ -1,0 +1,748 @@
+/* raj.parekhs.co: one stylesheet for every page. No build step.
+   One typeface, neutral greys and one accent. On the home page the accent
+   marks the solution and its result, and nothing else. */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Arial, sized to match, so nothing moves when the font arrives. */
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 105.9%;
+  ascent-override: 92.2%;
+  descent-override: 24.3%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #fff;
+  --band: #f2f4f4;
+  --text: #14181a;
+  --muted: #596165;
+  --line: #dce0e1;
+  --tick: #c9cfd1;
+  --accent: #0b6470;
+  --on-accent: #fff;
+  --link: var(--accent);
+  --link-line: #a9c9cd;
+  --code-bg: #f0f2f2;
+
+  --sans: "Schibsted Grotesk", "Schibsted Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page: 680px;
+
+  /* Names the blog stylesheet uses. */
+  --paper: var(--bg);
+  --surface: var(--bg);
+  --ink: var(--text);
+  --heading: var(--sans);
+  --body: var(--sans);
+  --rust: var(--link);
+  --rust-soft: var(--link-line);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111415;
+    --band: #191d1e;
+    --text: #e9ecec;
+    --muted: #9ba4a7;
+    --line: #2b3133;
+    --tick: #3b4345;
+    --accent: #6fc3cd;
+    --on-accent: #0c1213;
+    --link-line: #2f5a60;
+    --code-bg: #20262a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: min(100% - 40px, var(--page));
+  margin-inline: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+img {
+  max-width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.meta,
+.section-index {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 28px 0 0;
+}
+
+.site-header .brand {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 22px;
+  font-size: 1rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.site-footer {
+  margin-top: 72px;
+  padding: 18px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Home */
+
+.home {
+  --page: 1120px;
+}
+
+.intro {
+  padding-block: clamp(56px, 6.5vw, 88px) clamp(56px, 6vw, 80px);
+}
+
+.intro h1 {
+  max-width: 15em;
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 34em;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* An employer is a chapter, a problem is a case. Both put words on the left
+   and their one number, or diagram, on the right. */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  column-gap: clamp(40px, 8vw, 112px);
+}
+
+.chapter {
+  align-items: start;
+  padding-top: 20px;
+  border-top: 2px solid var(--text);
+}
+
+.chapter h2 {
+  font-size: 1.3125rem;
+  letter-spacing: -0.01em;
+}
+
+.chapter h2 span {
+  margin-left: 0.4em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.chapter .scope {
+  max-width: 32em;
+  margin: 6px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.chapter .figure-num {
+  font-size: clamp(2.75rem, 4.6vw, 3.5rem);
+}
+
+.chapter .figure-cap {
+  margin-top: 8px;
+}
+
+.case {
+  margin-top: clamp(80px, 10vw, 136px);
+}
+
+.chapter + .case {
+  margin-top: clamp(56px, 6vw, 80px);
+}
+
+.case h3 {
+  max-width: 17em;
+  font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+  letter-spacing: -0.022em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.case .label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.case .label.solved {
+  margin: 28px 0 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.case .solution {
+  max-width: 32em;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.figure-num {
+  margin: 0;
+  font-size: clamp(3.25rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.figure-cap {
+  max-width: 19em;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Results take the solution's colour; plain facts of scale stay in ink. */
+.figure-num.result,
+.dial-num b {
+  color: var(--accent);
+}
+
+/* The number lines up with the problem, not with the label above it. */
+.case .figure {
+  padding-top: 1.9rem;
+}
+
+.case .figure:has(.dial),
+.case .figure:has(.events) {
+  padding-top: 0;
+}
+
+/* The 30-second dial: 30 ticks, one lit each second. */
+
+.dial {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.dial p {
+  margin: 0;
+}
+
+.dial .at-top {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.dial .at-right {
+  order: 2;
+  text-align: right;
+}
+
+.dial-face {
+  position: relative;
+  grid-column: 1 / -1;
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+
+.dial-face svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dial-ring,
+.dial-lit,
+.dial-mask,
+.dial-loop {
+  fill: none;
+}
+
+.dial-ring,
+.dial-lit {
+  stroke: var(--tick);
+  stroke-width: 14;
+  stroke-dasharray: 0.11 0.89;
+}
+
+.dial-lit {
+  stroke: var(--accent);
+}
+
+.dial-mask {
+  stroke: #fff;
+  stroke-width: 18;
+  stroke-dasharray: 30 30;
+  animation: sweep 30s steps(30, jump-none) infinite;
+}
+
+.dial-loop {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.dial-head {
+  fill: var(--muted);
+}
+
+.dial-stop {
+  fill: var(--accent);
+}
+
+.dial-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+.dial-num b {
+  font-size: 5.25rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+@keyframes sweep {
+  from {
+    stroke-dashoffset: 29;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pause button for the dial: a checkbox, so it needs no script. */
+
+.dial-pause {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  translate: -50% 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.dial-pause::before {
+  content: "";
+  position: absolute;
+  inset: 16px 17px;
+  border-inline: 3px solid var(--muted);
+}
+
+.dial-pause:checked::before {
+  inset: 15px 15px 15px 17px;
+  border: 0;
+  background: var(--muted);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.dial-face:has(.dial-pause:checked) .dial-mask {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-mask {
+    animation: none;
+  }
+
+  .dial-pause {
+    display: none;
+  }
+}
+
+/* Order-history diagram */
+
+.events {
+  margin: 0;
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.events svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 10px;
+  overflow: visible;
+}
+
+.events p {
+  margin: 0;
+}
+
+.events text {
+  fill: var(--text);
+  font: 600 20px var(--sans);
+  text-anchor: middle;
+}
+
+.events rect {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.events path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.events .dup {
+  stroke-dasharray: 4 4;
+}
+
+.events .dup-note {
+  fill: var(--muted);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.events .kept {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.events .kept-n {
+  fill: var(--on-accent);
+}
+
+/* Past work sits on a quieter ground, set smaller after the first case. */
+
+.band {
+  margin-top: clamp(88px, 12vw, 160px);
+  padding-block: clamp(56px, 7vw, 88px) clamp(64px, 9vw, 120px);
+  background: var(--band);
+}
+
+.case.small {
+  margin-top: 0;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter + .case + .case.small {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.case.small h3 {
+  max-width: 24em;
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.case.small .solution {
+  margin-top: 10px;
+  font-size: 1.125rem;
+}
+
+.case.small .solution b {
+  margin-right: 0.35em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.case.small .figure {
+  padding-top: 0;
+}
+
+.case.small .figure-num {
+  font-size: clamp(2.5rem, 4vw, 3.125rem);
+}
+
+.case.small .figure-cap {
+  margin-top: 8px;
+}
+
+.band .wrap + .wrap {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: clamp(48px, 6vw, 72px);
+}
+
+.contact a {
+  color: var(--text);
+  text-decoration-color: var(--tick);
+}
+
+.contact a:hover {
+  text-decoration-color: currentColor;
+}
+
+.contact .email {
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1000px) {
+  .events .dup-note {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter .figure {
+    margin-top: 28px;
+  }
+
+  .case .figure {
+    margin-top: 40px;
+    padding-top: 0;
+  }
+
+  .case.small .figure {
+    margin-top: 24px;
+  }
+}
+
+/* Blog pages */
+
+.blog-index,
+.post {
+  padding-top: 56px;
+}
+
+.blog-index h1,
+.post-header h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.blog-index .lede {
+  margin: 10px 0 28px;
+  color: var(--muted);
+}
+
+.lede {
+  color: var(--muted);
+}
+
+.posts {
+  padding: 0;
+  list-style: none;
+}
+
+.posts a {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.posts time {
+  color: var(--muted);
+  font: 0.86rem/1.9 var(--mono);
+}
+
+.posts h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--link);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-underline-offset: 3px;
+}
+
+.posts a:hover h2 {
+  text-decoration-color: currentColor;
+}
+
+.posts p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.posts .read {
+  display: none;
+}
+
+body .post-header h1 {
+  margin-bottom: 12px;
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+body .post-body h2,
+body .post-body h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  border: 0;
+  padding: 0;
+}
+
+body .post-body h2 {
+  font-size: 1.3rem;
+}
+
+body .post-body h3 {
+  font-size: 1.08rem;
+}
+
+body .stat-row strong {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.trademark-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .posts a {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
