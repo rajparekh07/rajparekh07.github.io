@@ -637,6 +637,115 @@ img {
   }
 }
 
+/* Resume: the same facts as a traditional resume, at the end of the page. */
+
+.resume {
+  padding-top: clamp(72px, 9vw, 120px);
+}
+
+.resume .resume-head {
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: clamp(32px, 6vw, 80px);
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-head + .job {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.job h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.job-meta p {
+  margin: 4px 0 0;
+  line-height: 1.45;
+}
+
+.resume .when {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.job ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.job li {
+  margin-bottom: 0.55em;
+  text-wrap: pretty;
+}
+
+.job li:last-child {
+  margin-bottom: 0;
+}
+
+.skills {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: clamp(32px, 6vw, 80px);
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills dt {
+  font-weight: 600;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+.education {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.education li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.education .when {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .job,
+  .skills div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .job ul {
+    margin-top: 16px;
+  }
+
+  .skills dd {
+    margin-top: 2px;
+  }
+}
+
 /* Blog pages */
 
 .blog-index,
