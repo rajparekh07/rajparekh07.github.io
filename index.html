@@ -160,23 +160,23 @@
             <h3>Couriers and orders fall out of balance, city&nbsp;by&nbsp;city, minute&nbsp;by&nbsp;minute.</h3>
             <p class="label solved">How I’m solving it</p>
             <p class="solution">
-              A real-time metric, recalculated every 30 seconds for every active restaurant in every city. The
+              A hyperlocal, real-time metric, recalculated every 60 seconds for every active restaurant in every city. The
               marketplace adjusts on it.
             </p>
           </div>
           <div class="figure">
-            <div class="dial" role="group" aria-label="A loop that repeats every 30 seconds">
+            <div class="dial" role="group" aria-label="A loop that repeats every 60 seconds">
               <p class="at-top">Metric recalculated</p>
               <div class="dial-face">
                 <svg viewBox="0 0 300 300" aria-hidden="true">
                   <defs>
                     <mask id="lit" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300">
-                      <circle class="dial-mask" cx="150" cy="150" r="142" pathLength="30" transform="rotate(-96 150 150)" />
+                      <circle class="dial-mask" cx="150" cy="150" r="142" pathLength="60" transform="rotate(-93 150 150)" />
                     </mask>
                   </defs>
-                  <circle class="dial-ring" cx="150" cy="150" r="142" pathLength="30" transform="rotate(-90.66 150 150)" />
+                  <circle class="dial-ring" cx="150" cy="150" r="142" pathLength="60" transform="rotate(-90.66 150 150)" />
                   <g mask="url(#lit)">
-                    <circle class="dial-lit" cx="150" cy="150" r="142" pathLength="30" transform="rotate(-90.66 150 150)" />
+                    <circle class="dial-lit" cx="150" cy="150" r="142" pathLength="60" transform="rotate(-90.66 150 150)" />
                   </g>
                   <g id="arc">
                     <path class="dial-loop" d="M164.6 33.9A117 117 0 0 1 257.8 195.4" />
@@ -186,7 +186,7 @@
                   <use href="#arc" transform="rotate(120 150 150)" />
                   <use href="#arc" transform="rotate(240 150 150)" />
                 </svg>
-                <p class="dial-num"><b>30</b> seconds</p>
+                <p class="dial-num"><b>60</b> seconds</p>
                 <input class="dial-pause" type="checkbox" aria-label="Pause the animation" />
               </div>
               <p class="at-right">Marketplace adjusts</p>
@@ -254,6 +254,28 @@
           <div class="figure">
             <p class="figure-num result">99%+</p>
             <p class="figure-cap">stability, up from about 90%</p>
+          </div>
+        </article>
+
+        <article class="case split">
+          <div>
+            <p class="label">Problem</p>
+            <h3>320 cities, each with its own marketplace configuration. How do we set one up quickly in each?</h3>
+            <p class="label solved">Solved</p>
+            <p class="solution">Started with human-triggered workflows, then scheduled triggers, then live-event triggers.</p>
+          </div>
+          <div class="figure">
+            <p class="figure-num">320</p>
+            <p class="figure-cap">cities, each with its own configuration</p>
+          </div>
+        </article>
+
+        <article class="case split">
+          <div>
+            <p class="label">Problem</p>
+            <h3>Critical times, such as air raids in Ukraine, need high-priority marketplace alerts.</h3>
+            <p class="label solved">Solved</p>
+            <p class="solution">Led a project on high-priority marketplace alerts, automating marketplace demand in critical times.</p>
           </div>
         </article>
       </section>

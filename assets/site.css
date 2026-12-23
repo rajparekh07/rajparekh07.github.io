@@ -322,7 +322,7 @@ img {
   padding-top: 0;
 }
 
-/* The 30-second dial: 30 ticks, one lit each second. */
+/* The 60-second dial: 60 ticks, one lit each second. */
 
 .dial {
   margin: 0;
@@ -371,7 +371,7 @@ img {
 .dial-lit {
   stroke: var(--tick);
   stroke-width: 14;
-  stroke-dasharray: 0.11 0.89;
+  stroke-dasharray: 0.22 0.78;
 }
 
 .dial-lit {
@@ -381,8 +381,8 @@ img {
 .dial-mask {
   stroke: #fff;
   stroke-width: 18;
-  stroke-dasharray: 30 30;
-  animation: sweep 30s steps(30, jump-none) infinite;
+  stroke-dasharray: 60 60;
+  animation: sweep 60s steps(60, jump-none) infinite;
 }
 
 .dial-loop {
@@ -418,7 +418,7 @@ img {
 
 @keyframes sweep {
   from {
-    stroke-dashoffset: 29;
+    stroke-dashoffset: 59;
   }
   to {
     stroke-dashoffset: 0;

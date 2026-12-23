@@ -23,4 +23,4 @@ Personal site and blog for Raj Parekh, served by GitHub Pages from `master` at h
 - The accent colour marks the solution and its result. Problems, and plain facts of scale, stay in the text colour.
 - Side projects live on the blog, not the home page.
 
-No JavaScript and no third-party requests. The 30-second dial is CSS; it stops for reduced motion and has a pause button.
+No JavaScript and no third-party requests. The 60-second dial is CSS; it stops for reduced motion and has a pause button.
