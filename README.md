@@ -9,6 +9,7 @@ Personal site and blog for Raj Parekh, served by GitHub Pages from `master` at h
 - `assets/fonts/` — Schibsted Grotesk, self-hosted, with its licence
 - `blog/index.html` — list of posts; `blog/<slug>/index.html` — one folder per post, media in `media/`
 - `blog/blog.css` — post-only components (tables, charts, figures, screenshots), built on the site tokens
+- `world/index.html` — sends /world to world.parekhs.co
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `site.webmanifest`, `robots.txt`, `sitemap.xml`
 
 ## Adding a post
